@@ -65,8 +65,8 @@ export async function POST(req: NextRequest) {
     nome: `No Shape · ${plano.nome}`,
     descricao:
       plano.aulas === 1
-        ? "1 aula presencial de personal training (1h30) com Carlos Seiti."
-        : `${plano.aulas} aulas presenciais de personal training (1h30 cada) com Carlos Seiti.`,
+        ? "1 aula presencial de personal training (1h30) com Carlos Seiti. Para 1 ou 2 pessoas."
+        : `${plano.aulas} aulas presenciais de personal training (1h30 cada) com Carlos Seiti. Para 1 ou 2 pessoas.`,
     valorCentavos: plano.precoCentavos,
     moeda: MOEDA_AULAS,
     urlSucesso: `${base}?pago=1#precos`,
