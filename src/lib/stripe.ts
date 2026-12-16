@@ -252,7 +252,8 @@ export async function listarAssinaturas(): Promise<AssinaturaResumo[] | { erro: 
  * cartão só aparece se a conta brasileira o tiver ativo.
  */
 export async function criarSessaoCheckout(d: {
-  referencia: string;
+  /** Referência do nosso pedido. Sem ela, a sessão não fica presa a pedido nenhum. */
+  referencia?: string;
   /** Sem e-mail, é a própria Stripe que o pede no checkout. */
   email?: string;
   nome: string;
@@ -276,7 +277,7 @@ export async function criarSessaoCheckout(d: {
     client_reference_id: d.referencia,
     metadata: { ...d.metadata, referencia: d.referencia },
     phone_number_collection: d.pedirTelefone ? { enabled: true } : undefined,
-    payment_intent_data: { metadata: { referencia: d.referencia } },
+    payment_intent_data: d.referencia ? { metadata: { referencia: d.referencia } } : undefined,
     line_items: [
       {
         quantity: 1,

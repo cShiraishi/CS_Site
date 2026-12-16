@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
   const chave = entrada.data.plano;
   const plano = PLANOS_AULAS[chave];
 
-  // O pedido vem primeiro: é pela referência dele que o webhook declara pago.
+  // O pedido vem primeiro: é pela referência dele que o webhook o declara pago.
   const pedido = await criarPedido({
     produto: `${PRODUTO_AULAS}-${chave}`,
     email: EMAIL_PENDENTE,
@@ -53,14 +53,15 @@ export async function POST(req: NextRequest) {
     provedor: "stripe",
   });
 
-  if ("erro" in pedido) {
-    console.error("[aulas] pedido:", pedido.erro);
-    return NextResponse.json({ erro: "não consegui abrir o pagamento agora" }, { status: 500 });
-  }
+  /* Sem pedido gravado a venda segue na mesma: o registo fica na Stripe e o
+     webhook avisa pelo `metadata.produto`. Perder a venda por uma falha no
+     registo seria o pior dos dois erros. */
+  const referencia = "erro" in pedido ? undefined : pedido.referencia;
+  if ("erro" in pedido) console.error("[aulas] pedido:", pedido.erro);
 
   const base = `${marca.site}${rotas.aulas}`;
   const sessao = await criarSessaoCheckout({
-    referencia: pedido.referencia,
+    referencia,
     nome: `No Shape · ${plano.nome}`,
     descricao:
       plano.aulas === 1

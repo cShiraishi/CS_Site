@@ -73,7 +73,20 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  if (!referencia || !estado) return NextResponse.json({ ok: true });
+  if (!referencia || !estado) {
+    /* Aulas vendidas sem pedido gravado (ver /api/checkout/aulas): não há o
+       que registar, mas a venda existe e o Carlos precisa de saber dela. */
+    if (aulas && estado === "pago" && evento.type !== "checkout.session.async_payment_failed") {
+      await avisarVendaAulas({
+        plano: aulas.metadata?.plano ?? "Aulas presenciais",
+        valorCentavos: valor,
+        nome: aulas.customer_details?.name,
+        email: aulas.customer_details?.email,
+        telefone: aulas.customer_details?.phone,
+      });
+    }
+    return NextResponse.json({ ok: true });
+  }
 
   const r = await registrarPagamento({ referencia, pagamentoId, estado, valorCentavos: valor, metodo });
   if ("erro" in r) {
