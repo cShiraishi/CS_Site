@@ -125,7 +125,7 @@ export function LanguageSelector({
                   </span>
                 ) : (
                   <span className="ml-auto text-[10px] uppercase tracking-wider opacity-40">
-                    {item.rotaHome}
+                    {item.codigo === "pt" ? "/" : `/${item.codigo}`}
                   </span>
                 )}
               </DropdownMenu.Item>

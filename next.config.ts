@@ -62,6 +62,8 @@ const nextConfig: NextConfig = {
   async rewrites() {
     const app = "https://reset-metabolico-21d.vercel.app";
     return [
+      // Aulas presenciais No Shape: página estática em public/aulas-presenciais/.
+      { source: "/aulas-presenciais", destination: "/aulas-presenciais/index.html" },
       { source: "/resetmetabolico", destination: `${app}/resetmetabolico` },
       { source: "/resetmetabolico/:caminho*", destination: `${app}/resetmetabolico/:caminho*` },
     ];
@@ -90,9 +92,12 @@ const nextConfig: NextConfig = {
       { source: "/bf", destination: "/calculadora-de-gordura-corporal", permanent: false },
       // Herdeiros do Linktree: as variacoes que alguem ja possa ter na bio
       // chegam todas a mesma pagina.
-      { source: "/link", destination: "/links", permanent: false },
-      { source: "/linktree", destination: "/links", permanent: false },
-      { source: "/bio", destination: "/links", permanent: false },
+      { source: "/link", destination: "/", permanent: false },
+      { source: "/linktree", destination: "/", permanent: false },
+      { source: "/bio", destination: "/", permanent: false },
+      // A página de links passou a ser a entrada do site; /links fica como atalho.
+      { source: "/links", destination: "/", permanent: false },
+      { source: "/:idioma(es|en)/links", destination: "/:idioma", permanent: false },
       // A venda do Reset 21D saiu de /programa-90-dias para /resetmetabolico.
       // A área antiga (/area) agora é o app, servido pelo rewrite abaixo.
       { source: "/programa-90-dias/area", destination: "/resetmetabolico/programa", permanent: false },

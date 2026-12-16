@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test("home não tem violações automáticas graves de acessibilidade", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/inicio");
   const resultado = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
@@ -11,7 +11,7 @@ test("home não tem violações automáticas graves de acessibilidade", async ({
 });
 
 test("a home leva à consultoria e responde a dúvida no mesmo fecho", async ({ page }) => {
-  await page.goto("/#contato");
+  await page.goto("/inicio#contato");
 
   // O fecho é um pedido só: um botão, que sai para /consultoria.
   const pedido = page.locator("#contato").getByRole("link", { name: "Começar minha avaliação" });
@@ -25,7 +25,7 @@ test("a home leva à consultoria e responde a dúvida no mesmo fecho", async ({ 
 });
 
 test("a home mostra cinco seções, com os resultados dentro do programa", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/inicio");
 
   for (const id of ["topo", "metodo", "programa", "resultados", "sobre", "contato"]) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);

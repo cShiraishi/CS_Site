@@ -40,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { caminho: rotas.csflix, frequencia: "weekly", prioridade: 0.7 },
     { caminho: rotas.receitas, frequencia: "weekly", prioridade: 0.75 },
     { caminho: rotas.biblioteca, frequencia: "monthly", prioridade: 0.7 },
-    { caminho: rotas.links, frequencia: "monthly", prioridade: 0.6 },
+    { caminho: rotas.inicio, frequencia: "monthly", prioridade: 0.95 },
     /* Canal Ela: hub e apps. */
     { caminho: rotaEla("pt"), frequencia: "monthly", prioridade: 0.75 },
     ...APPS_ELA.map((a) => ({
@@ -71,7 +71,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   /* Páginas só em português: uma URL, sem hreflang. */
-  const soPt = [{ caminho: rotas.metodoCS, frequencia: "monthly" as const, prioridade: 0.9 }];
+  const soPt = [
+    { caminho: rotas.metodoCS, frequencia: "monthly" as const, prioridade: 0.9 },
+    { caminho: rotas.aulas, frequencia: "monthly" as const, prioridade: 0.9 },
+  ];
 
   return [
     ...traduzidas,

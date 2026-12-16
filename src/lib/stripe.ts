@@ -260,6 +260,10 @@ export async function criarSessaoCheckout(d: {
   moeda: string;
   urlSucesso: string;
   urlCancelar: string;
+  /** Parcelamento no cartão. Só existe no Brasil; as vendas em euro desligam-no. */
+  parcelas?: boolean;
+  /** Idioma do checkout. Padrão: "pt-BR". */
+  locale?: string;
 }): Promise<{ id: string; url: string } | { erro: string }> {
   const r = await stripe<{ id: string; url: string }>("POST", "/checkout/sessions", {
     mode: "payment",
@@ -277,8 +281,9 @@ export async function criarSessaoCheckout(d: {
         },
       },
     ],
-    payment_method_options: { card: { installments: { enabled: true } } },
-    locale: "pt-BR",
+    payment_method_options:
+      d.parcelas === false ? undefined : { card: { installments: { enabled: true } } },
+    locale: d.locale ?? "pt-BR",
     success_url: d.urlSucesso,
     cancel_url: d.urlCancelar,
   });

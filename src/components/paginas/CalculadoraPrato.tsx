@@ -73,7 +73,7 @@ function jsonLd(idioma: Idioma) {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: t.inicio, item: `${marca.site}${rotaIdioma(idioma, "/")}` },
+          { "@type": "ListItem", position: 1, name: t.inicio, item: `${marca.site}${rotaIdioma(idioma, "/inicio")}` },
           { "@type": "ListItem", position: 2, name: t.nome, item: url },
         ],
       },
@@ -98,7 +98,7 @@ export function PaginaCalculadoraPrato({ idioma }: { idioma: Idioma }) {
             <nav aria-label={t.voceEsta} className="pt-8">
               <ol className="flex flex-wrap items-center gap-2 text-xs text-grafite/60">
                 <li>
-                  <Link href={rotaIdioma(idioma, "/")} className="transition-colors hover:text-ouro-profundo">
+                  <Link href={rotaIdioma(idioma, "/inicio")} className="transition-colors hover:text-ouro-profundo">
                     {t.inicio}
                   </Link>
                 </li>

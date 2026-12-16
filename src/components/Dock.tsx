@@ -299,7 +299,7 @@ export function Dock({ idioma: idiomaForcado }: { idioma?: Idioma } = {}) {
   const chamar = !visto && !abriu;
 
   const ehAtual = (href: string) =>
-    href === "/" || href === "/es" || href === "/en"
+    href.endsWith("/inicio")
       ? caminho === href
       : !href.includes("#") && caminho.startsWith(href.split("?")[0]);
   const appAtual = APPS.some((a) => ehAtual(a.href));
@@ -635,7 +635,7 @@ export function Dock({ idioma: idiomaForcado }: { idioma?: Idioma } = {}) {
           <li
             key={item.href}
             className={`group relative ${
-              item.href === "/" || item.href === "/es" || item.href === "/en"
+              item.href.endsWith("/inicio")
                 ? "hidden sm:block"
                 : ""
             }`}

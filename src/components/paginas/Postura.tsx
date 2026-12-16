@@ -68,7 +68,7 @@ export function PaginaPostura({ idioma }: { idioma: Idioma }) {
             <nav aria-label={ui.migalhaAria} className="pt-8">
               <ol className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.14em] text-grafite/55">
                 <li>
-                  <Link href={rotaIdioma(idioma, "/")} className="transition-colors hover:text-ouro-profundo">
+                  <Link href={rotaIdioma(idioma, "/inicio")} className="transition-colors hover:text-ouro-profundo">
                     {ui.inicio}
                   </Link>
                 </li>

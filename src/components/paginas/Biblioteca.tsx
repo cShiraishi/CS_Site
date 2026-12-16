@@ -80,7 +80,7 @@ function jsonLd(idioma: Idioma, livros: Leitura[]) {
             "@type": "ListItem",
             position: 1,
             name: t.inicio,
-            item: `${marca.site}${rotaIdioma(idioma, "/")}`,
+            item: `${marca.site}${rotaIdioma(idioma, "/inicio")}`,
           },
           { "@type": "ListItem", position: 2, name: t.biblioteca, item: url },
         ],
@@ -112,7 +112,7 @@ export async function PaginaBiblioteca({ idioma }: { idioma: Idioma }) {
             <nav aria-label={t.voceEstaEm} className="pt-8">
               <ol className="flex flex-wrap items-center gap-2 text-xs text-porcelana/50">
                 <li>
-                  <Link href={rotaIdioma(idioma, "/")} className="transition-colors hover:text-ouro">
+                  <Link href={rotaIdioma(idioma, "/inicio")} className="transition-colors hover:text-ouro">
                     {t.inicio}
                   </Link>
                 </li>
@@ -263,7 +263,7 @@ export async function PaginaBiblioteca({ idioma }: { idioma: Idioma }) {
             <p className="mt-6 max-w-lg leading-relaxed text-porcelana/65">{t.ponteTexto}</p>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Link href={rotaIdioma(idioma, "/#contato")} className={buttonClass("consultoria")}>
+              <Link href={rotaIdioma(idioma, "/inicio#contato")} className={buttonClass("consultoria")}>
                 {t.comecarConsultoria}
                 <Arrow />
               </Link>

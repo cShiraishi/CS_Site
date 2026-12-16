@@ -33,7 +33,7 @@ const TRADUZIDOS = [
   "/receitas",
   "/biblioteca",
   "/csflix",
-  "/links",
+  "/inicio",
   "/ela",
   "/cursos",
 ] as const;

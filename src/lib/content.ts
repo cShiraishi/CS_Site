@@ -49,14 +49,14 @@ export const marca = {
 
 /** Hrefs absolutos: os mesmos links funcionam na home e nas outras páginas. */
 export const nav = [
-  { label: "Como funciona", href: "/#metodo", topo: true },
+  { label: "Como funciona", href: "/inicio#metodo", topo: true },
   { label: "Reset Metabólico", href: "/resetmetabolico", topo: true },
   { label: "Cursos", href: "/cursos", topo: true },
   { label: "Biblioteca", href: "/biblioteca", topo: true },
   { label: "CSFlix", href: "/csflix", topo: true },
   { label: "Receitas Fit", href: "/receitas", topo: true },
-  { label: "Resultados", href: "/#resultados", topo: false },
-  { label: "Sobre", href: "/#sobre", topo: false },
+  { label: "Resultados", href: "/inicio#resultados", topo: false },
+  { label: "Sobre", href: "/inicio#sobre", topo: false },
 ] as const;
 
 export const appsNav = [
@@ -81,7 +81,11 @@ export const rotas = {
   postura: "/postura",
   csflix: "/csflix",
   cursos: "/cursos",
-  links: "/links",
+  /* A página de links é a entrada do site (dez/2026); a home antiga mora em /inicio. */
+  links: "/",
+  inicio: "/inicio",
+  /* Aulas presenciais No Shape — página estática em public/, só em português. */
+  aulas: "/aulas-presenciais",
   /* Só em português (fora de TRADUZIDOS). */
   metodoCS: "/metodocs",
 } as const;

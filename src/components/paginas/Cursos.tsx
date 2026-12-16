@@ -96,7 +96,7 @@ export function PaginaCursos({ idioma }: { idioma: Idioma }) {
         },
       },
       breadcrumb(idioma, [
-        { nome: t.breadcrumbInicio, url: rotaIdioma(idioma, "/") },
+        { nome: t.breadcrumbInicio, url: rotaIdioma(idioma, "/inicio") },
         { nome: t.nome, url },
       ]),
     ],
@@ -226,7 +226,7 @@ export function PaginaCurso({ idioma, slug }: { idioma: Idioma; slug: string }) 
         })),
       },
       breadcrumb(idioma, [
-        { nome: t.breadcrumbInicio, url: rotaIdioma(idioma, "/") },
+        { nome: t.breadcrumbInicio, url: rotaIdioma(idioma, "/inicio") },
         { nome: t.nome, url: urlCursos },
         { nome: c.titulo[idioma], url },
       ]),

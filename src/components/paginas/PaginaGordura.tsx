@@ -65,7 +65,7 @@ function jsonLd(idioma: Idioma) {
   if (idioma === "pt") return jsonLdGordura();
   const t = TEXTOS_GORDURA[idioma].jsonld;
   const url = `${marca.site}${rotaIdioma(idioma, rotas.gordura)}`;
-  const inicio = `${marca.site}${rotaIdioma(idioma, "/")}`;
+  const inicio = `${marca.site}${rotaIdioma(idioma, "/inicio")}`;
 
   return {
     "@context": "https://schema.org",
@@ -116,7 +116,7 @@ export async function PaginaGordura({ idioma }: { idioma: Idioma }) {
               <ol className="flex flex-wrap items-center gap-2 text-xs text-grafite/80">
                 <li>
                   <Link
-                    href={rotaIdioma(idioma, "/")}
+                    href={rotaIdioma(idioma, "/inicio")}
                     className="transition-colors hover:text-ouro-profundo"
                   >
                     {t.migalha.inicio}

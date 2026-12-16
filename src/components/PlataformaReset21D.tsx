@@ -372,7 +372,7 @@ export function PlataformaReset21D({
            ============================================================ */}
         <aside className="w-full shrink-0 border-b border-white/10 bg-[#0b100e] lg:min-h-screen lg:w-64 lg:border-b-0 lg:border-r">
           <div className="flex items-center justify-between px-6 py-5 lg:block">
-            <Link href="/" className="inline-block">
+            <Link href="/inicio" className="inline-block">
               <div className="flex items-center gap-2.5">
                 <span className="flex size-9 items-center justify-center rounded-lg border border-[#7dff1a]/60 bg-[#7dff1a]/15 font-display text-xl text-[#7dff1a] shadow-[0_0_18px_rgba(125,255,26,0.3)]">
                   CS

@@ -67,7 +67,7 @@ const SEO_HOME: Record<
 export function jsonLd(idioma: Idioma = "pt") {
   const t = obterConteudo(idioma);
   const s = SEO_HOME[idioma];
-  const pagina = idioma === "pt" ? marca.site : `${marca.site}${t.rotaHome}`;
+  const pagina = `${marca.site}${t.rotaHome}`;
   const pessoa = `${marca.site}/#pessoa`;
 
   return {

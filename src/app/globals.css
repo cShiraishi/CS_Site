@@ -749,6 +749,10 @@ input[type="range"]::-moz-range-thumb {
 .janela-modo { display: none; }
 html[data-modo-novo] .janela-modo { display: flex; }
 html[data-modo-novo] body { overflow: hidden; }
+/* A página de links (entrada do site) não pede Ele/Ela: a escolha só faz sentido
+   para quem entra no site, e a tela volta a aparecer na página seguinte. */
+html[data-modo-novo]:has(main[data-sem-porta]) .janela-modo { display: none; }
+html[data-modo-novo]:has(main[data-sem-porta]) body { overflow: visible; }
 
 /* Conteúdo que muda com o modo, decidido pelo CSS para não piscar. */
 html:not([data-modo="ela"]) .so-ela,

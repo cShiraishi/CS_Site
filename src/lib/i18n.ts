@@ -17,9 +17,9 @@ import { idiomaDoCaminho, rotaIdioma, type Idioma } from "./rotas-idioma";
 export type { Idioma };
 
 export const IDIOMAS_DISPONIVEIS = [
-  { codigo: "pt" as const, bandeira: "🇧🇷", sigla: "PT", nome: "Português", rotaHome: "/" },
-  { codigo: "es" as const, bandeira: "🇪🇸", sigla: "ES", nome: "Español", rotaHome: "/es" },
-  { codigo: "en" as const, bandeira: "🇬🇧", sigla: "EN", nome: "English", rotaHome: "/en" },
+  { codigo: "pt" as const, bandeira: "🇧🇷", sigla: "PT", nome: "Português", rotaHome: "/inicio" },
+  { codigo: "es" as const, bandeira: "🇪🇸", sigla: "ES", nome: "Español", rotaHome: "/es/inicio" },
+  { codigo: "en" as const, bandeira: "🇬🇧", sigla: "EN", nome: "English", rotaHome: "/en/inicio" },
 ] as const;
 
 /** Toda URL tem idioma: /es/… e /en/… pelo prefixo, o resto é português. */
@@ -132,7 +132,7 @@ export interface ConteudoTraduzido {
 
 const pt: ConteudoTraduzido = {
   idioma: "pt",
-  rotaHome: "/",
+  rotaHome: "/inicio",
   marca: {
     assinatura: marca.assinatura,
     descritor: marca.descritor,
@@ -210,7 +210,7 @@ const pt: ConteudoTraduzido = {
 
 const es: ConteudoTraduzido = {
   idioma: "es",
-  rotaHome: "/es",
+  rotaHome: "/es/inicio",
   marca: {
     assinatura: "Evolución con propósito",
     descritor: "Nutrición Avanzada",
@@ -249,14 +249,14 @@ const es: ConteudoTraduzido = {
     contatoRodape: "Contacto",
   },
   nav: [
-    { label: "Cómo funciona", href: "/es#metodo", topo: true },
+    { label: "Cómo funciona", href: "/es/inicio#metodo", topo: true },
     { label: "Reset Metabólico", href: "/resetmetabolico", topo: true },
     { label: "Cursos", href: "/cursos", topo: true },
     { label: "Biblioteca", href: "/biblioteca", topo: true },
     { label: "CSFlix", href: "/csflix", topo: true },
     { label: "Recetas Fit", href: "/receitas", topo: true },
-    { label: "Resultados", href: "/es#resultados", topo: false },
-    { label: "Sobre mí", href: "/es#sobre", topo: false },
+    { label: "Resultados", href: "/es/inicio#resultados", topo: false },
+    { label: "Sobre mí", href: "/es/inicio#sobre", topo: false },
   ],
   appsNav: [
     { label: "% Grasa", href: "/calculadora-de-gordura-corporal" },
@@ -414,7 +414,7 @@ const es: ConteudoTraduzido = {
 
 const en: ConteudoTraduzido = {
   idioma: "en",
-  rotaHome: "/en",
+  rotaHome: "/en/inicio",
   marca: {
     assinatura: "Evolution with purpose",
     descritor: "Advanced Nutrition",
@@ -453,14 +453,14 @@ const en: ConteudoTraduzido = {
     contatoRodape: "Contact",
   },
   nav: [
-    { label: "How it works", href: "/en#metodo", topo: true },
+    { label: "How it works", href: "/en/inicio#metodo", topo: true },
     { label: "Metabolic Reset", href: "/resetmetabolico", topo: true },
     { label: "Courses", href: "/cursos", topo: true },
     { label: "Library", href: "/biblioteca", topo: true },
     { label: "CSFlix", href: "/csflix", topo: true },
     { label: "Fit Recipes", href: "/receitas", topo: true },
-    { label: "Results", href: "/en#resultados", topo: false },
-    { label: "About", href: "/en#sobre", topo: false },
+    { label: "Results", href: "/en/inicio#resultados", topo: false },
+    { label: "About", href: "/en/inicio#sobre", topo: false },
   ],
   appsNav: [
     { label: "Body Fat %", href: "/calculadora-de-gordura-corporal" },

@@ -52,7 +52,7 @@ function jsonLd(idioma: Idioma) {
   if (idioma === "pt") return jsonLdRaioX();
   const ui = UI_RAIOX_PAGINA[idioma];
   const url = `${marca.site}${rotaIdioma(idioma, rotas.raioX)}`;
-  const inicio = `${marca.site}${rotaIdioma(idioma, "/")}`;
+  const inicio = `${marca.site}${rotaIdioma(idioma, "/inicio")}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -98,7 +98,7 @@ export function PaginaRaioX({ idioma }: { idioma: Idioma }) {
             <nav aria-label={ui.migalhaAria} className="pt-8">
               <ol className="flex flex-wrap items-center gap-2 text-xs text-grafite/60">
                 <li>
-                  <Link href={rotaIdioma(idioma, "/")} className="transition-colors hover:text-ouro-profundo">
+                  <Link href={rotaIdioma(idioma, "/inicio")} className="transition-colors hover:text-ouro-profundo">
                     {ui.inicio}
                   </Link>
                 </li>

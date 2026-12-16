@@ -69,7 +69,7 @@ function jsonLd(idioma: Idioma, total: number) {
             "@type": "ListItem",
             position: 1,
             name: t.breadcrumbInicio,
-            item: `${marca.site}${rotaIdioma(idioma, "/")}`,
+            item: `${marca.site}${rotaIdioma(idioma, "/inicio")}`,
           },
           { "@type": "ListItem", position: 2, name: "CSFlix", item: url },
         ],
@@ -112,7 +112,7 @@ export async function PaginaCSFlix({ idioma }: { idioma: Idioma }) {
             <h2 className="t-title max-w-xl text-balance text-white">{t.ctaTitulo}</h2>
             <p className="mt-6 max-w-lg leading-relaxed text-white/70">{t.ctaTexto}</p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link href={rotaIdioma(idioma, "/#contato")} className={buttonClass("consultoria")}>
+              <Link href={rotaIdioma(idioma, "/inicio#contato")} className={buttonClass("consultoria")}>
                 {t.ctaConsultoria} <Arrow />
               </Link>
               <Link
