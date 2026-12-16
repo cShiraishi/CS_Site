@@ -253,7 +253,8 @@ export async function listarAssinaturas(): Promise<AssinaturaResumo[] | { erro: 
  */
 export async function criarSessaoCheckout(d: {
   referencia: string;
-  email: string;
+  /** Sem e-mail, é a própria Stripe que o pede no checkout. */
+  email?: string;
   nome: string;
   descricao: string;
   valorCentavos: number;
@@ -264,12 +265,17 @@ export async function criarSessaoCheckout(d: {
   parcelas?: boolean;
   /** Idioma do checkout. Padrão: "pt-BR". */
   locale?: string;
+  /** Pede o telemóvel no checkout — para vendas em que o contacto vem depois. */
+  pedirTelefone?: boolean;
+  /** Metadados extra na sessão (a `referencia` entra sempre). */
+  metadata?: Record<string, string>;
 }): Promise<{ id: string; url: string } | { erro: string }> {
   const r = await stripe<{ id: string; url: string }>("POST", "/checkout/sessions", {
     mode: "payment",
     customer_email: d.email,
     client_reference_id: d.referencia,
-    metadata: { referencia: d.referencia },
+    metadata: { ...d.metadata, referencia: d.referencia },
+    phone_number_collection: d.pedirTelefone ? { enabled: true } : undefined,
     payment_intent_data: { metadata: { referencia: d.referencia } },
     line_items: [
       {

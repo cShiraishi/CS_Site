@@ -77,27 +77,7 @@
   .price.top::after{content:"Mais escolhido";position:absolute;top:-13px;right:20px;background:var(--grad);color:#111;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:4px}
 
 
-  /* formulário de disponibilidade */
-  form{text-align:left}
-  fieldset{border:0;margin-bottom:24px}
-  legend{font-style:italic;font-weight:800;text-transform:uppercase;font-size:.95rem;letter-spacing:.03em;margin-bottom:12px}
-  .opts{display:flex;flex-wrap:wrap;gap:10px}
-  .opts label{cursor:pointer}
-  .opts input{position:absolute;opacity:0;pointer-events:none}
-  .opts span{display:block;border:1px solid var(--line);border-radius:8px;padding:10px 16px;background:#0d0d0d;transition:border-color .15s,background .15s}
-  .opts input:checked+span{border-color:var(--gold);background:rgba(227,168,43,.14);color:var(--gold2)}
-  .opts input:focus-visible+span{outline:2px solid var(--gold2);outline-offset:2px}
-  .plans label{flex:1;min-width:150px}
-  .plans b{display:block;font-style:italic;text-transform:uppercase}
-  .plans small{color:var(--mut)}
-  input[type=text],input[type=tel],input[type=email],textarea{width:100%;background:#0d0d0d;border:1px solid var(--line);border-radius:8px;padding:13px 14px;color:var(--txt);font:inherit}
-  input:focus,textarea:focus{outline:0;border-color:var(--gold)}
-  textarea{resize:vertical}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-  .hint{color:var(--mut);font-size:.86rem;margin-top:8px}
-  .err{color:#ff8f7a;font-size:.92rem;margin-bottom:14px}
-  pre#resumo{text-align:left;white-space:pre-wrap;background:#0d0d0d;border:1px solid var(--line);border-radius:10px;padding:18px;font:inherit;font-size:.95rem;color:var(--txt)}
-  @media (max-width:560px){.two{grid-template-columns:1fr}}
+  .price button.btn{font-family:inherit}
 
   /* marcação */
   .book{border:1px solid var(--gold);border-radius:14px;padding:44px 28px;background:linear-gradient(180deg,rgba(227,168,43,.08),transparent 60%),var(--card);text-align:center}
@@ -129,7 +109,7 @@
 <header>
   <div class="wrap">
     <a href="/" class="brand">No Shape<small>Performance</small></a>
-    <a href="#marcar" class="btn btn-gold js-book">Marcar aula</a>
+    <a href="#precos" class="btn btn-gold">Comprar aulas</a>
   </div>
 </header>
 
@@ -141,7 +121,7 @@
     <h1>Perde gordura.<br><span class="gold">Fica no shape.</span></h1>
     <p class="lead">Aulas de PT individuais com Carlos Seiti, que treina lado a lado contigo. Sessões de 1h30 com mobilidade, treino, alongamentos e massagem desportiva, pensadas para emagrecer e ajustadas ao teu corpo e à tua rotina. Sem dietas extremas e sem promessas vazias.</p>
     <div class="cta-row">
-      <a href="#marcar" class="btn btn-gold js-book">Marcar a minha aula
+      <a href="#precos" class="btn btn-gold">Quero começar
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M9 5h10v10"/></svg>
       </a>
       <a href="#como-funciona" class="btn btn-line">Como funciona</a>
@@ -149,7 +129,7 @@
     <div class="trust">
       <span>Treino 100% individual</span>
       <span>Base científica</span>
-      <span>Horário combinado contigo</span>
+      <span>Pagamento online seguro</span>
     </div>
   </div>
 </section>
@@ -201,8 +181,8 @@
       <h2>Como <span class="gold">funciona</span></h2>
     </div>
     <div class="grid g3">
-      <div class="card"><div class="n gold">01</div><h3>Dizes quando podes</h3><p>Escolhes o plano e envias os dias e as horas em que tens disponibilidade. Leva um minuto.</p></div>
-      <div class="card"><div class="n gold">02</div><h3>Combinamos e avaliamos</h3><p>Falo contigo para fechar o horário. Na primeira aula vemos objetivo, historial, rotina e ponto de partida. A partir daí monto o teu plano.</p></div>
+      <div class="card"><div class="n gold">01</div><h3>Escolhes o plano</h3><p>Aula isolada ou pack. O pagamento é online e seguro, em menos de um minuto.</p></div>
+      <div class="card"><div class="n gold">02</div><h3>Combinamos o horário</h3><p>Depois do pagamento falo contigo por mensagem para fecharmos os dias. Na primeira aula vemos objetivo, historial, rotina e ponto de partida. A partir daí monto o teu plano.</p></div>
       <div class="card"><div class="n gold">03</div><h3>Treinas e evoluis</h3><p>Aula a aula, ajusto cargas e estratégia consoante a tua resposta, até chegares ao teu shape.</p></div>
     </div>
   </div>
@@ -239,7 +219,11 @@
     <div class="center">
       <p class="eyebrow">Planos</p>
       <h2>Escolhe o teu <span class="gold">ritmo</span></h2>
-      <p class="lead">Começa por uma aula ou garante o pack e treina com regularidade.</p>
+      <p class="lead">Pagas online e combinamos os horários depois, por mensagem.</p>
+    </div>
+    <div class="book" id="pago" hidden style="margin-top:36px">
+      <h3 style="font-size:1.5rem;margin-bottom:10px">Pagamento <span class="gold">confirmado</span></h3>
+      <p class="lead" style="margin:0 auto">Obrigado. Falo contigo em breve para combinarmos os horários.</p>
     </div>
     <div class="grid g3">
       <div class="card price">
@@ -248,7 +232,7 @@
         <div class="val">100 €</div>
         <div class="per">por aula</div>
         <ul class="check"><li>1 aula de PT individual</li><li>Avaliação inicial incluída</li><li>Sem compromisso</li></ul>
-        <a href="#marcar" class="btn btn-line js-book" data-pay="isolada">Marcar</a>
+        <button type="button" class="btn btn-line" data-pay="isolada">Comprar</button>
       </div>
       <div class="card price top">
         <span class="tag">Resultados consistentes</span>
@@ -256,7 +240,7 @@
         <div class="val gold">300 €</div>
         <div class="per">por pack · 60 € por aula</div>
         <ul class="check"><li>Plano de treino individual</li><li>Orientação alimentar</li><li>Registo de progressão</li><li>40% mais barato do que a aula isolada</li></ul>
-        <a href="#marcar" class="btn btn-gold js-book" data-pay="pack5">Marcar</a>
+        <button type="button" class="btn btn-gold" data-pay="pack5">Comprar</button>
       </div>
       <div class="card price">
         <span class="tag">Transformação</span>
@@ -264,91 +248,10 @@
         <div class="val">500 €</div>
         <div class="per">por pack · cerca de 42 € por aula</div>
         <ul class="check"><li>Tudo do pack de 5 aulas</li><li>Melhor preço por aula</li><li>Reavaliação periódica</li><li>Prioridade na agenda</li></ul>
-        <a href="#marcar" class="btn btn-line js-book" data-pay="pack12">Marcar</a>
+        <button type="button" class="btn btn-line" data-pay="pack12">Comprar</button>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- DISPONIBILIDADE -->
-<section id="marcar">
-  <div class="wrap" style="max-width:820px">
-    <div class="book">
-      <p class="eyebrow">Começa aqui</p>
-      <h2>Diz-me quando <span class="gold">podes treinar</span></h2>
-      <p class="lead" style="margin:0 auto 30px">Escolhe o plano e indica os teus melhores horários. Recebo a tua disponibilidade e falo contigo para fecharmos os dias.</p>
-
-      <form id="disp" novalidate>
-        <fieldset>
-          <legend>1. Plano</legend>
-          <div class="opts plans">
-            <label><input type="radio" name="plano" value="isolada" data-aulas="1" data-nome="Aula isolada · 100 €"><span><b>Aula isolada</b><small>100 €</small></span></label>
-            <label><input type="radio" name="plano" value="pack5" data-aulas="5" data-nome="Pack 5 aulas · 300 €" checked><span><b>Pack 5 aulas</b><small>300 €</small></span></label>
-            <label><input type="radio" name="plano" value="pack12" data-aulas="12" data-nome="Pack 12 aulas · 500 €"><span><b>Pack 12 aulas</b><small>500 €</small></span></label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>2. Dias em que podes</legend>
-          <div class="opts chips">
-            <label><input type="checkbox" name="dia" value="Seg"><span>Seg</span></label>
-            <label><input type="checkbox" name="dia" value="Ter"><span>Ter</span></label>
-            <label><input type="checkbox" name="dia" value="Qua"><span>Qua</span></label>
-            <label><input type="checkbox" name="dia" value="Qui"><span>Qui</span></label>
-            <label><input type="checkbox" name="dia" value="Sex"><span>Sex</span></label>
-            <label><input type="checkbox" name="dia" value="Sáb"><span>Sáb</span></label>
-            <label><input type="checkbox" name="dia" value="Dom"><span>Dom</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>3. Período do dia</legend>
-          <div class="opts chips">
-            <label><input type="checkbox" name="periodo" value="Manhã"><span>Manhã</span></label>
-            <label><input type="checkbox" name="periodo" value="Almoço"><span>Hora de almoço</span></label>
-            <label><input type="checkbox" name="periodo" value="Tarde"><span>Tarde</span></label>
-            <label><input type="checkbox" name="periodo" value="Noite"><span>Noite</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>4. Os teus melhores horários</legend>
-          <textarea name="horarios" rows="3" placeholder="Ex.: terças e quintas depois das 18h30; sábados de manhã até às 11h"></textarea>
-          <p class="hint" id="hint-aulas"></p>
-        </fieldset>
-
-        <fieldset>
-          <legend>5. Os teus dados</legend>
-          <div class="two">
-            <input type="text" name="nome" placeholder="Nome" autocomplete="name" required>
-            <input type="tel" name="tel" placeholder="Telemóvel / WhatsApp" autocomplete="tel" required>
-          </div>
-          <input type="email" name="email" placeholder="E-mail (para o recibo do pagamento)" autocomplete="email" required style="margin-bottom:10px">
-          <input type="text" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-          <textarea name="obs" rows="2" placeholder="Objetivo, lesões ou algo que eu deva saber (opcional)"></textarea>
-        </fieldset>
-
-        <p class="err" id="err" hidden></p>
-        <button type="submit" id="btn-enviar" class="btn btn-gold" style="width:100%;justify-content:center">Enviar a minha disponibilidade</button>
-        <p class="hint" style="text-align:center;margin-top:12px">Sem compromisso. O horário final é combinado por mensagem.</p>
-      </form>
-
-      <div id="pago" hidden>
-        <h3 style="font-size:1.4rem;margin-bottom:10px">Pagamento <span class="gold">confirmado</span></h3>
-        <p class="lead" style="margin:0 auto">Obrigado. Já tenho a tua disponibilidade e falo contigo para fecharmos os horários.</p>
-      </div>
-
-      <div id="feito" hidden>
-        <h3 id="feito-titulo" style="font-size:1.4rem;margin-bottom:10px">Disponibilidade <span class="gold">pronta a enviar</span></h3>
-        <p class="lead" id="feito-texto" style="margin:0 auto 18px">É isto que o Carlos recebe:</p>
-        <pre id="resumo"></pre>
-        <div class="cta-row" style="margin-top:22px">
-          <a id="pagar" class="btn btn-gold" hidden>Pagar agora</a>
-          <a id="enviar-wa" class="btn btn-line" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-        </div>
-        <p class="hint" style="text-align:center;margin-top:14px"><a href="#marcar" id="editar" style="text-decoration:underline">Alterar respostas</a></p>
-      </div>
-    </div>
+    <p id="pay-msg" class="center" hidden style="margin-top:22px;color:#ff8f7a">Não consegui abrir o pagamento agora. <a href="https://wa.me/message/HRZB5A4TF2GKA1" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--txt)">Fala comigo no WhatsApp</a> e resolvemos.</p>
   </div>
 </section>
 
@@ -370,8 +273,8 @@
 <section class="center">
   <div class="wrap">
     <h2>O próximo treino pode ser <span class="gold">o primeiro do teu shape</span></h2>
-    <p class="lead" style="margin-bottom:30px">Envia a tua disponibilidade e começamos pela avaliação.</p>
-    <a href="#marcar" class="btn btn-gold js-book">Marcar a minha aula</a>
+    <p class="lead" style="margin-bottom:30px">Escolhe o plano, paga online e combinamos os horários por mensagem.</p>
+    <a href="#precos" class="btn btn-gold">Ver planos</a>
   </div>
 </section>
 
@@ -382,113 +285,34 @@
   </div>
 </footer>
 
-<div class="dock"><a href="#marcar" class="btn btn-gold js-book">Marcar aula</a></div>
+<div class="dock"><a href="#precos" class="btn btn-gold">Comprar aulas</a></div>
 
 <script>
-  // Número do WhatsApp que recebe a disponibilidade, com indicativo e só algarismos
-  // (ex.: "351912345678"). Vazio = o botão "Enviar por WhatsApp" fica desativado.
-  const WHATSAPP_NUMERO = "";
-
-  // Envio e pagamento: no site, o formulário fala com /api/checkout/aulas, que avisa
-  // o Carlos por e-mail e devolve o checkout do Stripe para o plano escolhido.
-  // Fora do site (ficheiro aberto no computador) fica só o resumo e o WhatsApp.
+  // Compra direta: o botão de cada plano pede ao site o checkout do Stripe
+  // (/api/checkout/aulas) e leva o cliente para lá. O horário combina-se depois.
   const API = "/api/checkout/aulas";
+  const msg = document.getElementById("pay-msg");
 
-  const form = document.getElementById("disp");
-  const feito = document.getElementById("feito");
-  const hint = document.getElementById("hint-aulas");
-  const err = document.getElementById("err");
-  const plano = () => form.querySelector("input[name=plano]:checked");
-
-  function atualizarDica() {
-    const n = +plano().dataset.aulas;
-    hint.textContent = n === 1
-      ? "Para 1 aula, indica 2 ou 3 horários possíveis."
-      : "Para " + n + " aulas, indica os dias e horas da semana em que costumas estar livre.";
-  }
-  form.querySelectorAll("input[name=plano]").forEach(r => r.addEventListener("change", atualizarDica));
-  atualizarDica();
-
-  // Os botões dos planos escolhem o plano no formulário.
-  document.querySelectorAll("[data-pay]").forEach(a => a.addEventListener("click", () => {
-    form.querySelector('input[name=plano][value="' + a.dataset.pay + '"]').checked = true;
-    atualizarDica();
-  }));
-
-  const marcados = nome => [...form.querySelectorAll("input[name=" + nome + "]:checked")].map(i => i.value);
-
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-    const d = new FormData(form);
-    const nome = d.get("nome").trim(), tel = d.get("tel").trim(), email = d.get("email").trim();
-    const dias = marcados("dia"), periodos = marcados("periodo");
-    const horarios = d.get("horarios").trim(), obs = d.get("obs").trim();
-
-    if (!dias.length && !horarios) { err.textContent = "Indica pelo menos os dias em que podes ou escreve os teus horários."; err.hidden = false; return; }
-    if (!nome || !tel) { err.textContent = "Falta o nome e o telemóvel para eu te responder."; err.hidden = false; return; }
-    if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = "Falta um e-mail válido para o recibo do pagamento."; err.hidden = false; return; }
-    err.hidden = true;
-
-    const linhas = [
-      "NO SHAPE · Nova disponibilidade",
-      "Nome: " + nome,
-      "Contacto: " + tel,
-      "E-mail: " + email,
-      "Plano: " + plano().dataset.nome,
-      "Dias: " + (dias.join(", ") || "—"),
-      "Período: " + (periodos.join(", ") || "—"),
-      "Melhores horários: " + (horarios || "—")
-    ];
-    if (obs) linhas.push("Notas: " + obs);
-    const texto = linhas.join("\n");
-
-    // Envia para o site. Se não houver servidor (ou falhar), segue só com o resumo.
-    const botao = document.getElementById("btn-enviar");
-    botao.disabled = true; botao.textContent = "A enviar…";
-    let r = null;
+  document.querySelectorAll("button[data-pay]").forEach(b => b.addEventListener("click", async () => {
+    const texto = b.textContent;
+    msg.hidden = true; b.disabled = true; b.textContent = "A abrir pagamento…";
+    let url = null;
     try {
-      const resp = await fetch(API, {
+      const r = await fetch(API, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plano: plano().value, nome, telefone: tel, email, dias, periodos, horarios, obs, empresa: d.get("empresa") })
+        body: JSON.stringify({ plano: b.dataset.pay })
       });
-      if (resp.ok) r = await resp.json();
+      if (r.ok) url = (await r.json()).url;
     } catch (_) {}
-    botao.disabled = false; botao.textContent = "Enviar a minha disponibilidade";
-
-    const enviado = !!(r && r.ok);
-    document.getElementById("feito-titulo").innerHTML = enviado
-      ? 'Disponibilidade <span class="gold">enviada</span>'
-      : 'Disponibilidade <span class="gold">pronta a enviar</span>';
-    document.getElementById("feito-texto").textContent = enviado
-      ? (r.url ? "Recebi os teus horários. Para garantir a vaga, conclui o pagamento:" : "Recebi os teus horários e falo contigo em breve.")
-      : "Não consegui enviar pelo site. Envia-me este resumo por WhatsApp:";
-
-    document.getElementById("resumo").textContent = texto;
-    const wa = document.getElementById("enviar-wa");
-    if (WHATSAPP_NUMERO) {
-      wa.hidden = false;
-      wa.href = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(texto);
-    } else {
-      // Sem número configurado: abre a conversa do site (o resumo vai copiado, para colar).
-      wa.hidden = enviado;
-      wa.href = "https://wa.me/message/HRZB5A4TF2GKA1";
-      wa.textContent = "Copiar resumo e abrir WhatsApp";
-      wa.onclick = () => { try { navigator.clipboard.writeText(texto); } catch (_) {} };
-    }
-    const pagar = document.getElementById("pagar");
-    pagar.hidden = !(r && r.url); if (r && r.url) pagar.href = r.url;
-
-    form.hidden = true; feito.hidden = false;
-    feito.scrollIntoView({ block: "center" });
-  });
+    if (url) { location.href = url; return; }
+    b.disabled = false; b.textContent = texto; msg.hidden = false;
+  }));
 
   // Regresso do Stripe com o pagamento feito.
   if (new URLSearchParams(location.search).get("pago") === "1") {
-    form.hidden = true; document.getElementById("pago").hidden = false;
+    document.getElementById("pago").hidden = false;
   }
-
-  document.getElementById("editar").addEventListener("click", () => { feito.hidden = true; form.hidden = false; });
 </script>
 </body>
 </html>

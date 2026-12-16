@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { PRODUTO_AULAS } from "@/lib/aulas";
+import { avisarVendaAulas } from "@/lib/aulas-aviso";
 import { registrarPagamento, type EstadoPedido } from "@/lib/pedidos";
 import { eventoStripeValido } from "@/lib/stripe";
 
@@ -25,6 +27,7 @@ type Sessao = {
   amount_total?: number | null;
   payment_intent?: string | null;
   payment_method_types?: string[];
+  customer_details?: { name?: string | null; email?: string | null; phone?: string | null } | null;
 };
 
 type Cobranca = {
@@ -47,6 +50,8 @@ export async function POST(req: NextRequest) {
   let valor = 0;
   let pagamentoId = "";
   let metodo: string | null = null;
+  /* Venda de aulas presenciais: guarda a sessão para avisar o Carlos. */
+  let aulas: Sessao | null = null;
 
   if (evento.type.startsWith("checkout.session.")) {
     const s = evento.data.object as Sessao;
@@ -54,6 +59,7 @@ export async function POST(req: NextRequest) {
     valor = s.amount_total ?? 0;
     pagamentoId = s.payment_intent ?? s.id;
     metodo = s.payment_method_types?.join(",") ?? null;
+    if (s.metadata?.produto === PRODUTO_AULAS) aulas = s;
     if (evento.type === "checkout.session.async_payment_failed") estado = "recusado";
     else if (s.payment_status === "paid") estado = "pago";
     else estado = "pendente"; // Pix/boleto gerado, ainda não pago
@@ -74,5 +80,17 @@ export async function POST(req: NextRequest) {
     console.error("[stripe] registro:", r.erro);
     return NextResponse.json({ erro: "falha ao registrar" }, { status: 500 });
   }
+  /* Só na primeira confirmação (`mudou`): as notificações chegam repetidas,
+     e cada uma seria um aviso a mais para a mesma venda. */
+  if (aulas && estado === "pago" && r.mudou) {
+    await avisarVendaAulas({
+      plano: aulas.metadata?.plano ?? "Aulas presenciais",
+      valorCentavos: valor,
+      nome: aulas.customer_details?.name,
+      email: aulas.customer_details?.email,
+      telefone: aulas.customer_details?.phone,
+    });
+  }
+
   return NextResponse.json({ ok: true, mudou: r.mudou });
 }
